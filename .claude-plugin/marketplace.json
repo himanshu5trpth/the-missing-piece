@@ -1,0 +1,30 @@
+{
+  "name": "the-missing-piece-marketplace",
+  "owner": {
+    "name": "Himanshu Tripathi"
+  },
+  "metadata": {
+    "description": "The Missing Piece — Neurosymbolic epistemic gate and EVSI evidence planner.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "the-missing-piece",
+      "source": "./",
+      "description": "Know what you need to know before you answer. Kleene 3-valued AnswerContract gate, minimal hitting-set gap finder, and EVSI/cost ranker.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Himanshu Tripathi"
+      },
+      "license": "MIT",
+      "category": "neurosymbolic-ai",
+      "tags": [
+        "epistemic-logic",
+        "value-of-information",
+        "active-learning",
+        "mcp",
+        "json-ld"
+      ]
+    }
+  ]
+}

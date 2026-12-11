@@ -1,0 +1,98 @@
+{
+  "contract_id": "demo-ml-model-compare-v1",
+  "claim": "Model B outperforms Model A on latency-adjusted accuracy on WidgetBench v2.",
+  "domain": "ml-evaluation",
+  "root_id": "root_claim",
+  "decision_stakes": 12.0,
+  "candidate_answer": "Model B achieves +2.4 Macro-F1 over Model A on WidgetBench v2 at 1.18x throughput.",
+  "nodes": {
+    "root_claim": {
+      "id": "root_claim",
+      "kind": "AND",
+      "label": "Valid ML Model Comparison",
+      "children": ["data_parity", "metric_definition", "hardware_branch"]
+    },
+    "data_parity": {
+      "id": "data_parity",
+      "kind": "LEAF",
+      "label": "Matched Dataset Split Receipt",
+      "status": "UNKNOWN",
+      "criticality": "HARD",
+      "required_evidence_type": "split_manifest_sha256",
+      "prior_p": 0.52,
+      "prior_interval": [0.35, 0.70],
+      "assumption_if_missing": "Assumes identical train/test splits across baselines."
+    },
+    "metric_definition": {
+      "id": "metric_definition",
+      "kind": "LEAF",
+      "label": "Pinned Accuracy & CI Formula",
+      "status": "SATISFIED",
+      "criticality": "HARD",
+      "required_evidence_type": "eval_config_hash",
+      "prior_p": 0.95
+    },
+    "hardware_branch": {
+      "id": "hardware_branch",
+      "kind": "OR",
+      "label": "Hardware Latency Comparability",
+      "children": ["hw_matched_bench", "hw_flops_proxy"]
+    },
+    "hw_matched_bench": {
+      "id": "hw_matched_bench",
+      "kind": "LEAF",
+      "label": "Matched GPU/CPU Latency Benchmark",
+      "status": "UNKNOWN",
+      "criticality": "CONDITIONAL",
+      "required_evidence_type": "latency_benchmark_json",
+      "prior_p": 0.45,
+      "prior_interval": [0.25, 0.65],
+      "assumption_if_missing": "Assumes Model A and Model B were timed on equivalent GPU SKUs."
+    },
+    "hw_flops_proxy": {
+      "id": "hw_flops_proxy",
+      "kind": "LEAF",
+      "label": "Normalized FLOPs & Memory Bandwidth Proxy",
+      "status": "UNKNOWN",
+      "criticality": "CONDITIONAL",
+      "required_evidence_type": "flops_profile",
+      "prior_p": 0.60,
+      "assumption_if_missing": "Assumes FLOPs-to-latency scaling is linear across architectures."
+    }
+  },
+  "actions": [
+    {
+      "id": "act_verify_split",
+      "label": "Verify WidgetBench v2 split SHA-256 manifest",
+      "channel": "corpus_query",
+      "targets": ["data_parity"],
+      "cost": 1.0,
+      "true_positive_rate": 0.96,
+      "false_positive_rate": 0.02,
+      "prompt_or_command": "missing acquire --node data_parity --outcome SATISFIED --source widgetbench_manifest.json",
+      "evidence_type": "split_manifest_sha256"
+    },
+    {
+      "id": "act_run_latency_bench",
+      "label": "Run matched A10G P95 latency micro-benchmark",
+      "channel": "local_test",
+      "targets": ["hw_matched_bench"],
+      "cost": 4.5,
+      "true_positive_rate": 0.94,
+      "false_positive_rate": 0.04,
+      "prompt_or_command": "pytest tests/bench_latency.py --sku a10g",
+      "evidence_type": "latency_benchmark_json"
+    },
+    {
+      "id": "act_ask_flops_budget",
+      "label": "Ask author for normalized FLOPs/memory table",
+      "channel": "user_clarification",
+      "targets": ["hw_flops_proxy"],
+      "cost": 2.0,
+      "true_positive_rate": 0.85,
+      "false_positive_rate": 0.08,
+      "prompt_or_command": "Could you share the per-token FLOPs and memory bandwidth table for Model A vs Model B?",
+      "evidence_type": "flops_profile"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "the-missing-piece-antigravity",
+  "owner": {
+    "name": "Himanshu Tripathi"
+  },
+  "plugins": [
+    {
+      "name": "the-missing-piece",
+      "source": "./",
+      "description": "Know what you need to know before you answer. Neurosymbolic epistemic gate, minimal hitting-set gap finder, and EVSI evidence planner.",
+      "version": "0.1.0",
+      "skills": [
+        "skills/missing/SKILL.md",
+        "skills/the-missing-piece/SKILL.md"
+      ],
+      "mcpServers": {
+        "the-missing-piece": {
+          "command": "python",
+          "args": ["src/missing_cli.py", "mcp"]
+        }
+      }
+    }
+  ]
+}

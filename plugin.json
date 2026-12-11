@@ -1,0 +1,29 @@
+{
+  "name": "the-missing-piece",
+  "displayName": "The Missing Piece",
+  "version": "0.1.0",
+  "description": "Know what you need to know before you answer. Neurosymbolic epistemic gate, minimal hitting-set gap finder, and EVSI evidence planner.",
+  "author": {
+    "name": "Himanshu Tripathi"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/himanshu5trpth/the-missing-piece",
+  "keywords": [
+    "neurosymbolic-ai",
+    "epistemic-logic",
+    "value-of-information",
+    "active-learning",
+    "mcp",
+    "json-ld"
+  ],
+  "skills": [
+    "skills/missing",
+    "skills/the-missing-piece"
+  ],
+  "mcpServers": {
+    "the-missing-piece": {
+      "command": "python",
+      "args": ["src/missing_cli.py", "mcp"]
+    }
+  }
+}
